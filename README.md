@@ -1,101 +1,120 @@
-# Template — Multi-Platform FreePascal/Lazarus Project
+# MyProject
 
-This is a **template folder** for starting new FreePascal/Lazarus projects with
-a ready-to-use multi-platform build system. It was extracted from the
-[ChameleonDrummer](https://github.com/smallbutfine/ChameleonDrummer) project
-after 23+ commits of build fixes, CI work, and cross-compilation hardening.
+**One-line description of your project** — a FreePascal/Lazarus application
+that does something useful.
 
-## Quick start
+## What it does
 
-1. **Copy the template** to a new directory (or new git repo):
+- **Feature 1** — description
+- **Feature 2** — description
+- **Cross-platform** — Windows (x86_64), macOS (Intel + Apple Silicon) and
+  Linux (x86_64 + ARM)
 
-   ```bash
-   cp -r template/ MyNewProject/
-   cd MyNewProject/
-   git init
-   ```
+## Downloads
 
-2. **Rename the project.** Replace `MyProject` with your project name in:
+Prebuilt binaries are attached to every
+[GitHub Release](https://github.com/yourname/MyProject/releases):
 
-   | File | What to change |
-   |---|---|
-   | `NAME` | The project name (one word, no spaces) |
-   | `MyProject.lpr` | Rename to `<YourName>.lpr`, update `program` declaration |
-   | `gui/MyProject_gui.lpi` | Rename to `<YourName>_gui.lpi`, update `<Filename>` and `<Title>` |
-   | `gui/MyProject_gui.lpr` | Rename to `<YourName>_gui.lpr`, update `program` declaration |
-   | `src/MyProjectUnit.pas` | Rename to your actual unit names |
-   | `tools/midi_to_tab.lpr` | Replace with your actual helper tool |
-   | `tools/step_editor/step_editor.lpi` | Replace with your actual helper GUI tool |
-   | `installer/installer.iss` | Update `AppName`, source paths, and `GetPfDir` |
-   | `README.md` | Update project name, description, and links |
-   | `docs/index.html` | Update project name, description, and links |
-   | `.github/workflows/ci.yml` | Update artifact names |
-   | `build_all.bat` | Update `APP_NAME` default and target list if needed |
-
-3. **Set your version.** Edit `Assets/version.txt` (e.g. `1.0.0`).
-
-4. **Set your license.** Replace `LICENSE` with your chosen license. The build
-   script extracts the company name from the `Copyright` line.
-
-5. **Build.**
-
-   ```bash
-   ./build_all.bat --check    # verify toolchain
-   ./build_all.bat            # build all 5 targets
-   ```
-
-6. **Push to GitHub.** The workflow in `.github/workflows/ci.yml` will build all
-   targets on a Windows runner when you trigger it manually.
-
-## What's included
-
-| File / directory | Purpose |
+| Platform | Artifact |
 |---|---|
-| `NAME` | Project name (read by `build_all.bat`) |
-| `LICENSE` | MIT license (build script extracts company name from it) |
-| `CONTRIBUTING.md` | Contribution guidelines |
-| `AGENTS.md` | Working principles for AI agents (from real sessions) |
-| `README.md` | Project overview with build instructions |
-| `build_all.bat` | Multi-platform build script (5 targets, packaging, installer) |
-| `.gitignore` | Ignores build artifacts, `dist/`, `Deploy/`, etc. |
-| `.github/workflows/ci.yml` | GitHub Actions CI (Windows runner, fpcup, all targets) |
-| `Assets/version.txt` | Version number (major.minor.patch) |
-| `src/` | Pascal source files (shared units) |
-| `gui/` | Lazarus GUI project (`.lpi`, `.lpr`) |
-| `tools/zip_app.py` | macOS `.app` zip with correct Unix exec bits |
-| `tools/midi_to_tab.lpr` | Example CLI helper tool |
-| `tools/step_editor/` | Example GUI helper tool |
-| `installer/installer.iss` | Inno Setup script (Windows installer) |
-| `config/` | Runtime configuration files |
-| `docs/index.html` | GitHub Pages landing page |
-| `dist/` | Build output (gitignored) |
-| `Deploy/` | Release artifacts (gitignored) |
+| Windows 64-bit | `MyProject_<version>_Setup.exe` (installer) |
+| macOS Intel | `MyProject_gui<version>-macos-intel.zip` |
+| macOS Apple Silicon | `MyProject_gui<version>-macos-aarch64.zip` |
+| Linux x86_64 | `MyProject<version>-linux-x64.tar.gz` |
+| Linux ARM | `MyProject<version>-linux-arm.tar.gz` |
 
-## Targets built by default
+Unzip the macOS archive and drag `MyProject_gui.app` to `/Applications`.
+The app is not code-signed, so on first launch use **right-click → Open**
+(or `xattr -dr com.apple.quarantine` on the terminal).
 
-| Target | OS | CPU | Widgetset | Cross-compiler | XP prefix |
-|---|---|---|---|---|---|
-| `win64` | win64 | x86_64 | win32 | `ppcrossx64` | (none) |
-| `macos-intel` | darwin | x86_64 | cocoa | `ppcrossx64` | `x86_64-apple-darwin19-` |
-| `macos-aarch64` | darwin | aarch64 | cocoa | `ppcrossa64` | `aarch64-apple-darwin19-` |
-| `linux-x64` | linux | x86_64 | gtk2 | `ppcrossx64` | `x86_64-linux-gnu-` |
-| `linux-arm` | linux | arm | gtk2 | `ppcrossarm` | `arm-linux-gnueabihf-` |
+## Installation / Build
 
-To add or remove targets, edit the `call :do_target` lines in `build_all.bat`
-and the target list in `:print_summary`.
+### Prerequisites
 
-## Prerequisites for local builds
+- FreePascal Compiler (FPC) 3.2.2+ or Lazarus IDE 3.0+
+- Lazarus/LCL for the GUI
+- For a full multi-platform build: the FPC cross-compilers
+  (`ppcrossx64`, `ppcrossa64`, `ppcrossarm`) and Inno Setup 6
+- Python 3 (for `tools/zip_app.py` — macOS bundle zipping with correct Unix modes)
 
-- **FPC 3.2.2+** and **Lazarus 3.0+** (via [fpcupdeluxe](https://github.com/LongDirtyAnimAlf/fpcupdeluxe))
-- **Cross-compilers**: `ppcrossx64`, `ppcrossa64`, `ppcrossarm` (installed by fpcupdeluxe)
-- **Inno Setup 6** (for the Windows installer)
-- **Python 3** (for `tools/zip_app.py`)
-- **Git Bash** or WSL (for the Linux `tar` packaging steps)
+### Build everything (all platforms)
 
-## CI workflow
+From the repository root, in Git Bash or `cmd.exe`:
 
-The GitHub Actions workflow (`.github/workflows/ci.yml`) runs on a
-**Windows runner** and:
+```bash
+./build_all.bat            # all 5 targets + packages into Deploy/
+./build_all.bat --check    # verify the toolchain only, build nothing
+```
+
+The script builds every target, then writes the release artifacts to
+`Deploy/`. It exits non-zero if any target fails and prints a summary.
+
+Useful environment variables:
+
+| Variable | Effect |
+|---|---|
+| `FPC_DIR`, `LAZBUILD`, `CROSS_BIN_DIR`, `ISCC`, `TAR` | override the toolchain paths |
+| `NO_VERSION_BUMP=1` | build the version already in `Assets/version.txt` without incrementing it |
+| `CI=true` or `NO_PAUSE=1` | never pause at the end |
+
+### Build a single program
+
+```bash
+# CLI
+fpc -O2 -Fusrc -Sg -Sc MyProject.lpr
+
+# GUI
+lazbuild --build-all gui/MyProject_gui.lpi
+```
+
+### Cross-compile for a specific target
+
+```bash
+# macOS Intel (x86_64)
+ppcrossx64 -Tdarwin -Px86_64 -O2 -XPx86_64-apple-darwin19- -Fusrc -FEdist/macos-intel MyProject.lpr
+
+# macOS Apple Silicon (aarch64)
+ppcrossa64 -Tdarwin -Paarch64 -O2 -XPaarch64-apple-darwin19- -Fusrc -FEdist/macos-aarch64 MyProject.lpr
+
+# Linux x86_64
+ppcrossx64 -Tlinux -Px86_64 -O2 -XPx86_64-linux-gnu- -Fusrc -FEdist/linux-x64 MyProject.lpr
+
+# Linux ARM
+ppcrossarm -Tlinux -Parm -O2 -CaEABIHF -XParm-linux-gnueabihf- -Fusrc -FEdist/linux-arm MyProject.lpr
+```
+
+## Project structure
+
+```
+MyProject/
+├── NAME                        # Project name (read by build_all.bat)
+├── LICENSE                     # MIT license
+├── CONTRIBUTING.md             # Contribution guidelines
+├── AGENTS.md                   # Working principles for AI agents
+├── README.md                   # This file
+├── build_all.bat               # Multi-platform build script
+├── .gitignore
+├── .github/workflows/ci.yml    # GitHub Actions CI
+├── Assets/
+│   └── version.txt             # Version number (major.minor.patch)
+├── src/                        # Pascal source files (shared units)
+├── gui/                        # Lazarus GUI project (.lpi, .lpr, forms)
+├── tools/                      # Helper tools and scripts
+│   ├── zip_app.py              # macOS .app zip with correct Unix modes
+│   ├── midi_to_tab.lpr         # Example helper tool (CLI)
+│   └── step_editor/            # Example helper tool (GUI)
+├── installer/
+│   └── installer.iss           # Inno Setup script (Windows installer)
+├── config/                     # Runtime configuration files
+├── docs/                       # GitHub Pages site
+├── dist/                       # Build output (gitignored)
+└── Deploy/                     # Release artifacts (gitignored)
+```
+
+## GitHub Actions CI
+
+The workflow in `.github/workflows/ci.yml` builds all five targets on a
+Windows runner:
 
 1. Installs a bootstrap FPC from the official installer
 2. Builds the `fpcup` CLI tool from the fpcupdeluxe repository
@@ -107,17 +126,6 @@ The GitHub Actions workflow (`.github/workflows/ci.yml`) runs on a
 
 Trigger it manually via **Actions → CI / Cross-Platform Build → Run workflow**.
 
-## Key design decisions (from AGENTS.md)
-
-- **Platform-independent Pascal source** — never hardcode `.exe`, use `{$IFDEF MSWINDOWS}`
-- **Guard Windows-only resource includes** — `{$R *.res}` must be wrapped in `{$IFDEF MSWINDOWS}`
-- **macOS `.app` zips need Unix exec bits** — use `tools/zip_app.py`, not `Compress-Archive`
-- **Linux tarballs need exec bits forced** — two-pass tar with `--mode='u=rwx,go=rx'`
-- **Batch files are CRLF** — LF-only batch files fail in confusing ways
-- **Never read `%VAR%` in the same block that sets it** — use `!VAR!` with delayed expansion
-- **One source of truth per asset** — no duplicate config directories
-
 ## License
 
-This template is released under the MIT License (see `LICENSE`). Use it,
-modify it, and ship it in your own projects.
+MIT — see [LICENSE](LICENSE).
